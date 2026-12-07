@@ -853,3 +853,72 @@ body[dir="rtl"] h4 {
     .footer-container { grid-template-columns: 1fr; }
     .lang-switcher { margin-right: auto; margin-left: var(--space-sm); }
 }
+/* ===== سلة المشتريات ===== */
+.cart-btn {
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: var(--secondary);
+    cursor: pointer;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+.cart-btn:hover { color: var(--primary); }
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #e74c3c;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* نافذة السلة */
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+.cart-modal.active { display: flex; }
+.cart-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--radius);
+    padding: 20px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.close-cart { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #e74c3c; }
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 1rem; margin-bottom: 5px; }
+.remove-item { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 1.2rem; }
+.cart-total { text-align: left; font-weight: bold; font-size: 1.2rem; margin: 15px 0; }
