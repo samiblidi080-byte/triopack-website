@@ -11,14 +11,17 @@
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo"><img src="logo.jpg" alt="Trio Pack" style="height: 50px;"></a>
+            <a href="index.html" class="logo">
+                <img src="logo.jpg" alt="Trio Pack" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span style="display:none; font-weight:800; font-size:1.5rem;">Trio<span style="color:var(--primary);">Pack</span></span>
+            </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">الرئيسية</a></li>
                 <li><a href="products.html" class="active">منتجاتنا</a></li>
                 <li><a href="about.html">من نحن</a></li>
                 <li><a href="contact.html">اتصل بنا</a></li>
             </ul>
-            <!-- زر السلة -->
+            <!-- أيقونة السلة -->
             <button class="cart-btn" onclick="openCart()">
                 <i class="fas fa-shopping-cart"></i>
                 <span class="cart-badge" id="cartBadge">0</span>
@@ -28,34 +31,26 @@
     </nav>
 
     <header class="page-header">
-        <h1>منتجاتنا وخدماتنا</h1>
+        <h1>منتجاتنا</h1>
         <p>اختر منتجك وأضفه للسلة أو اطلبه مباشرة</p>
     </header>
 
     <main class="products-grid" id="productsGrid">
-        <!-- سيتم توليد المنتجات العشرة هنا بواسطة الجافاسكريبت -->
+        <!-- سيتم وضع المنتجات هنا تلقائياً -->
     </main>
 
-    <!-- نافذة السلة -->
+    <!-- نافذة السلة المنبثقة -->
     <div class="cart-modal" id="cartModal">
         <div class="cart-content">
             <div class="cart-header">
                 <h3>سلة المشتريات</h3>
                 <button class="close-cart" onclick="closeCart()"><i class="fas fa-times"></i></button>
             </div>
-            <div id="cartItemsList">
-                <!-- المنتجات المضافة ستظهر هنا -->
-            </div>
+            <div id="cartItemsList"></div>
             <div class="cart-total" id="cartTotal">الإجمالي: 0 منتج</div>
-            <button class="btn btn-primary" style="width:100%;" onclick="checkout()">
-                إتمام الطلب <i class="fas fa-arrow-left"></i>
-            </button>
+            <button class="btn btn-primary" style="width:100%;" onclick="checkout()">متابعة الطلب <i class="fas fa-arrow-left"></i></button>
         </div>
     </div>
-
-    <footer class="footer">
-        <div class="footer-bottom"><p>&copy; 2026 Trio Pack. جميع الحقوق محفوظة.</p></div>
-    </footer>
 
     <script src="script.js"></script>
 </body>
