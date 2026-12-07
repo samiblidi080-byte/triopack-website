@@ -4,51 +4,100 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اتصل بنا | اطلب من Trio Pack الآن</title>
-    <meta name="description" content="تواصل مع Trio Pack لطلب علب الهدايا أو خدمات التغليف. املأ النموذج أو راسلنا عبر فيسبوك. نخدم البليدة وجميع ولايات الجزائر.">
-    <link rel="canonical" href="https://USERNAME.github.io/REPO/contact.html">
-    <link rel="alternate" hreflang="ar" href="https://USERNAME.github.io/REPO/contact.html">
-    <link rel="alternate" hreflang="en" href="https://USERNAME.github.io/REPO/en/contact.html">
-    <link rel="alternate" hreflang="fr" href="https://USERNAME.github.io/REPO/fr/contact.html">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar"><div class="nav-container"><a href="index.html" class="logo"><i class="fas fa-gift"></i> Trio<span>Pack</span></a><ul class="nav-links" id="navLinks"><li><a href="index.html">الرئيسية</a></li><li><a href="products.html">منتجاتنا</a></li><li><a href="about.html">من نحن</a></li><li><a href="contact.html" class="active">اتصل بنا</a></li><li class="lang-switcher"><a href="contact.html" class="active" lang="ar">ع</a><a href="en/contact.html" lang="en">EN</a><a href="fr/contact.html" lang="fr">FR</a></li></ul><button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button></div></nav>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="logo.jpg" alt="Trio Pack" style="height: 50px;"></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="products.html">منتجاتنا</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="contact.html" class="active">اتصل بنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
 
     <main class="contact-section">
         <header class="page-header" style="background: transparent; padding-top: 140px;">
-            <h1>اطلب هديتك الآن</h1>
-            <p>املأ النموذج وسنقوم بالتواصل معك لتأكيد الطلب</p>
+            <h1>إتمام الطلب</h1>
+            <p>يرجى تأكيد معلوماتك وسنقوم بالتواصل معك</p>
         </header>
         <div class="contact-grid container" style="padding-bottom: 80px;">
+            
+            <!-- ملخص الطلب -->
             <div class="contact-info-list">
-                <div class="contact-item"><i class="fas fa-location-dot"></i><div><h4>الموقع</h4><p>البليدة، الجزائر</p></div></div>
-                <div class="contact-item"><i class="fab fa-facebook"></i><div><h4>فيسبوك</h4><a href="https://www.facebook.com/profile.php?id=61595566723698" target="_blank" rel="noopener">صفحة Trio Pack</a></div></div>
-                <div class="contact-item"><i class="fas fa-clock"></i><div><h4>أوقات العمل</h4><p>السبت – الخميس: 9:00 – 18:00</p></div></div>
+                <div class="contact-item" style="flex-direction: column; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+                    <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-shopping-bag"></i> ملخص طلبك:</h4>
+                    <div id="orderSummary" style="width: 100%;"></div>
+                </div>
             </div>
+
+            <!-- نموذج البيانات -->
             <form class="contact-form" id="orderForm">
-                <h3>نموذج الطلب</h3>
+                <h3>معلومات التوصيل</h3>
                 <div class="form-group"><label for="name">الاسم الكامل</label><input type="text" id="name" required></div>
                 <div class="form-group"><label for="phone">رقم الهاتف</label><input type="tel" id="phone" required></div>
-                <div class="form-group"><label for="product">المنتج المطلوب</label>
-                    <select id="product" required>
-                        <option value="">اختر المنتج</option>
-                        <option value="علب هدايا فاخرة">علب هدايا فاخرة</option>
-                        <option value="تغليف هدايا احترافي">تغليف هدايا احترافي</option>
-                        <option value="باقات هدايا متكاملة">باقات هدايا متكاملة</option>
-                    </select>
-                </div>
-                <div class="form-group"><label for="message">تفاصيل إضافية</label><textarea id="message" rows="4" placeholder="الكمية، الألوان، المناسبة..."></textarea></div>
-                <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
-                <p class="form-note">سيتم تحويلك إلى Messenger لإكمال الطلب.</p>
+                <div class="form-group"><label for="address">العنوان (الولاية، البلدية)</label><input type="text" id="address" required></div>
+                <div class="form-group"><label for="message">ملاحظات إضافية</label><textarea id="message" rows="3" placeholder="اللون، التغليف، أي تفاصيل أخرى..."></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fab fa-facebook-messenger"></i> إرسال الطلب عبر Messenger</button>
+                <p class="form-note">سيتم تحويلك إلى Messenger لتأكيد الطلب.</p>
             </form>
         </div>
     </main>
 
-    <footer class="footer"><div class="footer-container"><div class="footer-brand"><a href="index.html" class="logo"><i class="fas fa-gift"></i> Trio<span>Pack</span></a><p>عالم التغليف والتعبئة.</p></div><div><h4>روابط سريعة</h4><ul class="footer-links"><li><a href="index.html">الرئيسية</a></li><li><a href="products.html">المنتجات</a></li><li><a href="about.html">من نحن</a></li></ul></div><div><h4>تواصل</h4><ul class="footer-links"><li><a href="https://www.facebook.com/profile.php?id=61595566723698" target="_blank">فيسبوك</a></li></ul></div></div><div class="footer-bottom"><p>&copy; 2026 Trio Pack. جميع الحقوق محفوظة.</p></div></footer>
-    <script src="script.js"></script>
+    <footer class="footer"><div class="footer-bottom"><p>&copy; 2026 Trio Pack. جميع الحقوق محفوظة.</p></div></footer>
+
+    <script>
+        // عرض المنتجات في صفحة الطلب
+        document.addEventListener('DOMContentLoaded', function() {
+            const cart = JSON.parse(localStorage.getItem('triopack_cart')) || [];
+            const summary = document.getElementById('orderSummary');
+            
+            if (cart.length === 0) {
+                summary.innerHTML = '<p>لم تقم باختيار أي منتج. <a href="products.html" style="color:var(--primary);">تصفح المنتجات</a></p>';
+            } else {
+                cart.forEach(item => {
+                    summary.innerHTML += `
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:5px;">
+                            <img src="${item.image}" style="width:40px; height:40px; border-radius:5px; object-fit:cover;">
+                            <span>${item.name}</span>
+                        </div>
+                    `;
+                });
+            }
+
+            // إرسال النموذج إلى ماسنجر
+            document.getElementById('orderForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const address = document.getElementById('address').value;
+                const message = document.getElementById('message').value;
+                
+                let productsText = cart.map(item => item.name).join(' + ');
+                if(cart.length === 0) productsText = "طلب مخصص / استفسار";
+
+                const orderText = `مرحباً Trio Pack،\n\n` +
+                    `الاسم: ${name}\n` +
+                    `الهاتف: ${phone}\n` +
+                    `العنوان: ${address}\n` +
+                    `المنتجات المطلوبة: ${productsText}\n` +
+                    `ملاحظات: ${message || 'لا يوجد'}`;
+
+                const messengerUrl = `https://m.me/61595566723698?text=${encodeURIComponent(orderText)}`;
+                window.open(messengerUrl, '_blank');
+                
+                // تفريغ السلة بعد الطلب
+                localStorage.removeItem('triopack_cart');
+                alert('تم تجهيز طلبك! سيتم تحويلك إلى Messenger.');
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
 </body>
 </html>
