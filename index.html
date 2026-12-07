@@ -3,42 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trio Pack | حلول تغليف وهدايا فاخرة في الجزائر</title>
-    <meta name="description" content="Trio Pack تقدم أرقى حلول التغليف والهدايا في البليدة، الجزائر. علب فاخرة، تغليف احترافي، وباقات هدايا متكاملة. اكتشف منتجاتنا واطلب الآن.">
-    <link rel="canonical" href="https://samlbildi080-byte.github.io/triopack-website/index.html">
-    
-    <!-- الخطوط -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Trio Pack | حلول تغليف وهدايا فاخرة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* تنسيق إضافي لضمان ظهور الشعار بشكل سليم */
+        .logo img {
+            height: 50px;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar" aria-label="التنقل الرئيسي">
+    <nav class="navbar">
         <div class="nav-container">
-            <!-- الشعار هنا: لاحظ أننا استخدمنا logo.jpg -->
-            <a href="index.html" class="logo" aria-label="Trio Pack الرئيسية">
-                <img src="images/logo.jpg" alt="شعار Trio Pack" style="height: 50px; object-fit: contain;">
+            <a href="index.html" class="logo">
+                <!-- الكود يحاول جلب الشعار logo.jpg وإذا لم يجده يظهر النص -->
+                <img src="logo.jpg" alt="Trio Pack" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span style="display:none; font-weight:800; font-size:1.5rem; color:var(--secondary);">Trio<span style="color:var(--primary);">Pack</span></span>
             </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="active">الرئيسية</a></li>
                 <li><a href="products.html">منتجاتنا</a></li>
                 <li><a href="about.html">من نحن</a></li>
                 <li><a href="contact.html">اتصل بنا</a></li>
-                <li class="lang-switcher" aria-label="تغيير اللغة">
-                    <a href="index.html" class="active" lang="ar">ع</a>
-                    <a href="en/index.html" lang="en">EN</a>
-                    <a href="fr/index.html" lang="fr">FR</a>
-                </li>
             </ul>
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="فتح القائمة">
-                <i class="fas fa-bars"></i>
-            </button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
-    <section class="hero" aria-label="مقدمة">
+    <section class="hero">
         <div class="hero-content">
             <div class="hero-text">
                 <h1>عالم التغليف <span>والهدايا الفاخرة</span></h1>
@@ -49,8 +46,8 @@
                 </div>
             </div>
             <div class="hero-image-box">
-                <!-- صورة الواجهة هنا: يجب أن تكون باسم hero.jpg داخل مجلد images -->
-                <img src="images/logo.jpg" alt="مجموعة علب هدايا فاخرة من Trio Pack" width="480" height="480" fetchpriority="high">
+                <!-- إذا لم تكن هناك صورة hero.jpg سيتم إخفاء المربع المكسور -->
+                <img src="images/hero.jpg" alt="Trio Pack" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-gift\' style=\'font-size:6rem; color:var(--primary);\'></i>';">
             </div>
         </div>
     </section>
@@ -63,36 +60,7 @@
             <div class="feature-item"><i class="fas fa-hand-holding-heart"></i><span>خدمة مخصصة</span></div>
         </div>
     </div>
-
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <a href="index.html" class="logo">
-                    <img src="images/logo.jpg" alt="شعار Trio Pack" style="height: 50px; object-fit: contain;">
-                </a>
-                <p>عالم التغليف والتعبئة. حلول متكاملة تجمع بين الجودة والأناقة.</p>
-                <div class="footer-social">
-                    <a href="https://www.facebook.com/profile.php?id=61595566723698" target="_blank" rel="noopener" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
-                </div>
-            </div>
-            <div>
-                <h4>روابط سريعة</h4>
-                <ul class="footer-links">
-                    <li><a href="products.html">المنتجات</a></li>
-                    <li><a href="about.html">من نحن</a></li>
-                    <li><a href="contact.html">اتصل بنا</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4>تواصل</h4>
-                <ul class="footer-links">
-                    <li><a href="https://www.facebook.com/profile.php?id=61595566723698" target="_blank" rel="noopener">فيسبوك</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom"><p>&copy; 2026 Trio Pack. جميع الحقوق محفوظة.</p></div>
-    </footer>
-
+    
     <script src="script.js"></script>
 </body>
 </html>
