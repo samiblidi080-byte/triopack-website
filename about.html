@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن | Trio Pack - عالم التغليف والهدايا</title>
+    <meta name="description" content="تعرف على Trio Pack، وجهتك الأولى لحلول التغليف والهدايا الفاخرة في البليدة، الجزائر. قصتنا، قيمنا، والتزامنا بالجودة.">
+    
+    <!-- الخطوط والأيقونات -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بهذه الصفحة */
+        .about-section {
+            padding: 140px 24px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        .about-text h2 {
+            font-size: 2.4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        .about-text h2 span { color: var(--primary); }
+        .about-text p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .about-highlights {
+            list-style: none;
+            margin-top: 25px;
+        }
+        .about-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        .about-highlights li i {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        .about-visual-box {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, var(--accent), #f0e0cc);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border: 2px solid rgba(184,134,11,0.15);
+            box-shadow: var(--shadow-lg);
+        }
+        .about-visual-box i {
+            font-size: 6rem;
+            color: var(--primary);
+            opacity: 0.8;
+        }
+        
+        /* قسم القيم */
+        .values-section {
+            background: #fff;
+            padding: 60px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 60px;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        .value-card {
+            padding: 20px;
+        }
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .value-card h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        .value-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* استجابة الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; text-align: center; }
+            .about-highlights li { justify-content: center; }
+            .about-visual { order: -1; }
+            .values-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <!-- كود الشعار مع البديل النصي -->
+                <img src="logo.jpg" alt="Trio Pack" style="height: 50px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span style="display:none; font-weight:800; font-size:1.5rem; color:var(--secondary);">Trio<span style="color:var(--primary);">Pack</span></span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="products.html">منتجاتنا</a></li>
+                <li><a href="about.html" class="active">من نحن</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- محتوى الصفحة -->
+    <main class="about-section">
+        
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>قصة <span>Trio Pack</span></h2>
+                <p>في Trio Pack، نؤمن إيماناً راسخاً بأن الهدية ليست مجرد شيء مادي يُقدَّم، بل هي رسالة ومشاعر تُغلف بعناية لتترك أثراً لا يُنسى في قلب من نُهديها له.</p>
+                <p>انطلقنا من مدينة البليدة في الجزائر، لنقدم حلول تغليف متكاملة تجمع بين الجودة العالية، الأناقة، والعملية. نحن نصنع لك تجربة هدايا استثنائية في كل تفصيل، بدءاً من اختيار الخامات وصولاً إلى آخر شريط يُزين هديتك.</p>
+                
+                <ul class="about-highlights">
+                    <li><i class="fas fa-check-circle"></i> خامات عالية الجودة تدوم طويلاً</li>
+                    <li><i class="fas fa-check-circle"></i> تصاميم عصرية ومبتكرة تناسب كل المناسبات</li>
+                    <li><i class="fas fa-check-circle"></i> خدمة عملاء استثنائية وتوصيل لجميع الولايات</li>
+                </ul>
+            </div>
+            
+            <div class="about-visual">
+                <div class="about-visual-box">
+                    <i class="fas fa-gift"></i>
+                    <h3 style="color: var(--secondary); font-size: 1.8rem;">Trio Pack</h3>
+                    <p style="color: var(--primary); font-weight: 700;">عالم التغليف والتعبئة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم القيم -->
+        <div class="values-section">
+            <div style="text-align: center;">
+                <h2 style="font-size: 2rem; color: var(--secondary);">قيمنا <span style="color: var(--primary);">ومبادئنا</span></h2>
+                <p style="color: #777; margin-top: 10px;">ما الذي يجعلنا الخيار الأول لعملائنا؟</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>الجودة</h3>
+                    <p>نلتزم باستخدام أفضل الخامات والمواد لضمان تقديم منتج فاخر يدوم ويليق بمناسباتكم.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>الشغف</h3>
+                    <p>نضع حبنا واهتمامنا في كل علبة نصنعها وكل هدية نغلفها، لأن التفاصيل الصغيرة تصنع الفارق.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h3>رضا العميل</h3>
+                    <p>سعادتكم هي مقياس نجاحنا الحقيقي. نعمل دائماً على الاستماع لاحتياجاتكم وتلبيتها بأفضل شكل.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- زر الدعوة لاتخاذ إجراء -->
+        <div style="text-align: center; margin-top: 40px;">
+            <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.5rem;">هل أنت مستعد لتغليف هديتك القادمة معنا؟</h3>
+            <a href="products.html" class="btn btn-primary" style="margin-left: 10px;"><i class="fas fa-box-open"></i> تصفح منتجاتنا</a>
+            <a href="contact.html" class="btn btn-outline">تواصل معنا</a>
+        </div>
+
+    </main>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <img src="logo.jpg" alt="Trio Pack" style="height: 50px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span style="display:none; font-weight:800; font-size:1.5rem; color:#fff;">Trio<span style="color:var(--primary);">Pack</span></span>
+                </a>
+                <p>عالم التغليف والتعبئة. حلول متكاملة تجمع بين الجودة والأناقة.</p>
+            </div>
+            <div>
+                <h4>روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="products.html">المنتجات</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>تواصل معنا</h4>
+                <ul class="footer-links">
+                    <li><a href="https://www.facebook.com/profile.php?id=61595566723698" target="_blank" rel="noopener">فيسبوك</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>&copy; 2026 Trio Pack. جميع الحقوق محفوظة.</p></div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
