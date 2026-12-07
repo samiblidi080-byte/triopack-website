@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اتصل بنا | اطلب من Trio Pack الآن</title>
+    <title>اتصل بنا | اطلب الآن</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .summary-item {
+            display: flex; align-items: center; gap: 15px; 
+            background: rgba(255,255,255,0.1); padding: 10px; 
+            border-radius: 8px; margin-bottom: 10px;
+        }
+        .summary-item img {
+            width: 50px; height: 50px; border-radius: 5px; object-fit: cover;
+        }
+        .summary-item span { font-weight: 600; color: #fff; }
+    </style>
 </head>
 <body>
     <nav class="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo"><img src="logo.jpg" alt="Trio Pack" style="height: 50px;"></a>
+            <a href="index.html" class="logo">
+                <img src="logo.jpg" alt="Trio Pack" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span style="display:none; font-weight:800; font-size:1.5rem;">Trio<span style="color:var(--primary);">Pack</span></span>
+            </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">الرئيسية</a></li>
                 <li><a href="products.html">منتجاتنا</a></li>
@@ -25,14 +39,15 @@
     <main class="contact-section">
         <header class="page-header" style="background: transparent; padding-top: 140px;">
             <h1>إتمام الطلب</h1>
-            <p>يرجى تأكيد معلوماتك وسنقوم بالتواصل معك</p>
+            <p>يرجى تأكيد معلوماتك لإرسال الطلب عبر ماسنجر</p>
         </header>
+        
         <div class="contact-grid container" style="padding-bottom: 80px;">
             
-            <!-- ملخص الطلب -->
+            <!-- ملخص الطلب: هنا ستظهر الصور والأسماء -->
             <div class="contact-info-list">
-                <div class="contact-item" style="flex-direction: column; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
-                    <h4 style="color: var(--primary); margin-bottom: 15px;"><i class="fas fa-shopping-bag"></i> ملخص طلبك:</h4>
+                <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+                    <h4 style="color: var(--primary); margin-bottom: 15px; font-size: 1.2rem;"><i class="fas fa-shopping-bag"></i> المنتجات المطلوبة:</h4>
                     <div id="orderSummary" style="width: 100%;"></div>
                 </div>
             </div>
@@ -40,38 +55,36 @@
             <!-- نموذج البيانات -->
             <form class="contact-form" id="orderForm">
                 <h3>معلومات التوصيل</h3>
-                <div class="form-group"><label for="name">الاسم الكامل</label><input type="text" id="name" required></div>
-                <div class="form-group"><label for="phone">رقم الهاتف</label><input type="tel" id="phone" required></div>
-                <div class="form-group"><label for="address">العنوان (الولاية، البلدية)</label><input type="text" id="address" required></div>
-                <div class="form-group"><label for="message">ملاحظات إضافية</label><textarea id="message" rows="3" placeholder="اللون، التغليف، أي تفاصيل أخرى..."></textarea></div>
+                <div class="form-group"><label>الاسم الكامل</label><input type="text" id="name" required></div>
+                <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="phone" required></div>
+                <div class="form-group"><label>العنوان (الولاية، البلدية)</label><input type="text" id="address" required></div>
+                <div class="form-group"><label>ملاحظات إضافية (اختياري)</label><textarea id="message" rows="3" placeholder="ألوان، تغليف، تفاصيل أخرى..."></textarea></div>
                 <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fab fa-facebook-messenger"></i> إرسال الطلب عبر Messenger</button>
-                <p class="form-note">سيتم تحويلك إلى Messenger لتأكيد الطلب.</p>
             </form>
         </div>
     </main>
 
-    <footer class="footer"><div class="footer-bottom"><p>&copy; 2026 Trio Pack. جميع الحقوق محفوظة.</p></div></footer>
-
     <script>
-        // عرض المنتجات في صفحة الطلب
         document.addEventListener('DOMContentLoaded', function() {
+            // جلب السلة من الذاكرة
             const cart = JSON.parse(localStorage.getItem('triopack_cart')) || [];
             const summary = document.getElementById('orderSummary');
             
+            // عرض الصور والأسماء
             if (cart.length === 0) {
-                summary.innerHTML = '<p>لم تقم باختيار أي منتج. <a href="products.html" style="color:var(--primary);">تصفح المنتجات</a></p>';
+                summary.innerHTML = '<p style="color:#fff;">لم تقم باختيار أي منتج. <a href="products.html" style="color:var(--primary);">تصفح المنتجات</a></p>';
             } else {
                 cart.forEach(item => {
                     summary.innerHTML += `
-                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:5px;">
-                            <img src="${item.image}" style="width:40px; height:40px; border-radius:5px; object-fit:cover;">
+                        <div class="summary-item">
+                            <img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/50?text=Img'">
                             <span>${item.name}</span>
                         </div>
                     `;
                 });
             }
 
-            // إرسال النموذج إلى ماسنجر
+            // إرسال الطلب إلى ماسنجر
             document.getElementById('orderForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 const name = document.getElementById('name').value;
@@ -79,6 +92,7 @@
                 const address = document.getElementById('address').value;
                 const message = document.getElementById('message').value;
                 
+                // تجهيز نص المنتجات
                 let productsText = cart.map(item => item.name).join(' + ');
                 if(cart.length === 0) productsText = "طلب مخصص / استفسار";
 
@@ -86,15 +100,15 @@
                     `الاسم: ${name}\n` +
                     `الهاتف: ${phone}\n` +
                     `العنوان: ${address}\n` +
-                    `المنتجات المطلوبة: ${productsText}\n` +
+                    `المنتجات: ${productsText}\n` +
                     `ملاحظات: ${message || 'لا يوجد'}`;
 
-                const messengerUrl = `https://m.me/61595566723698?text=${encodeURIComponent(orderText)}`;
-                window.open(messengerUrl, '_blank');
+                // فتح ماسنجر
+                window.open(`https://m.me/61595566723698?text=${encodeURIComponent(orderText)}`, '_blank');
                 
                 // تفريغ السلة بعد الطلب
                 localStorage.removeItem('triopack_cart');
-                alert('تم تجهيز طلبك! سيتم تحويلك إلى Messenger.');
+                alert('تم إرسال طلبك! سيتم تحويلك إلى Messenger.');
                 window.location.href = 'index.html';
             });
         });
