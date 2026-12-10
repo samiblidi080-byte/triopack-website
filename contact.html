@@ -115,32 +115,23 @@
 
                 window.open(`https://m.me/61595566723698?text=${encodeURIComponent(orderText)}`, '_blank');
                 
-                // 2. إرسال إلى Mailchimp بشكل مخفي (AJAX Form)
-                // استخدمنا الرابط الخاص بك من الكود الذي أرسلته
-                const mcForm = document.createElement('form');
-                mcForm.action = 'https://gmail.us12.list-manage.com/subscribe/post?u=f8ae4901ff7e6b8b89e3b0f12&id=c86c496632&f_id=0044e3e8f0';
-                mcForm.method = 'POST';
-                mcForm.target = 'hidden_mc_iframe'; // الإرسال للإطار المخفي
+// 2. إرسال إلى Mailchimp باستخدام AJAX (fetch API)
+const mailchimpUrl = 'https://gmail.us12.list-manage.com/subscribe/post?u=f8ae4901ff7e6b8b89e3b0f12&id=c86c496632&f_id=0044e3e8f0';
+const formData = new FormData();
+formData.append('EMAIL', email);
+formData.append('FNAME', name);
+formData.append('PHONE', phone);
+formData.append('b_f8ae4901ff7e6b8b89e3b0f12_c86c496632', ''); // حقل الحماية من السبام
 
-                // الحقول المطلوبة لميلشيمب
-                const fields = {
-                    'EMAIL': email,
-                    'FNAME': name,
-                    'PHONE': phone,
-                    'b_f8ae4901ff7e6b8b89e3b0f12_c86c496632': '' // حقل الحماية من السبام
-                };
-
-                for (const key in fields) {
-                    const input = document.createElement('input');
-                    input.type = 'hidden';
-                    input.name = key;
-                    input.value = fields[key];
-                    mcForm.appendChild(input);
-                }
-
-                document.body.appendChild(mcForm);
-                mcForm.submit();
-                document.body.removeChild(mcForm);
+// نرسل الطلب في الخلفية دون انتظار الرد لتجنب مشاكل CORS
+fetch(mailchimpUrl, {
+    method: 'POST',
+    mode: 'no-cors', // مهم جداً لتجنب حظر المتصفح
+    body: formData
+}).catch(error => {
+    // لا نفعل شيئاً عند الخطأ، العملية الأساسية (ماسنجر) تمت بالفعل
+    console.log('Mailchimp submission attempted');
+});
 
                 // 3. تفريغ السلة والتنبيه
                 localStorage.removeItem('triopack_cart');
