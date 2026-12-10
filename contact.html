@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>اتصل بنا | اطلب الآن</title>
     <!-- أكواد تحسين محركات البحث لصفحة الطلب -->
-<meta name="description" content="تواصل مع Trio Pack لطلب علب الهدايا أو خدمات التغليف. املأ النموذج أو راسلنا عبر فيسبوك. نخدم البليدة وجميع ولايات الجزائر.">
-<link rel="canonical" href="https://samlbildi080-byte.github.io/triopack-website/contact.html">
-<meta property="og:title" content="اتصل بنا | Trio Pack">
+    <meta name="description" content="تواصل مع Trio Pack لطلب علب الهدايا أو خدمات التغليف. املأ النموذج أو راسلنا عبر فيسبوك. نخدم البليدة وجميع ولايات الجزائر.">
+    <link rel="canonical" href="https://samlbildi080-byte.github.io/triopack-website/contact.html">
+    <meta property="og:title" content="اتصل بنا | Trio Pack">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
@@ -27,9 +27,9 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo" style="display: flex; align-items: center; overflow: hidden;">
-    <img src="logo.jpg" alt="Trio Pack" style="height: 50px; width: auto; max-width: 150px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-    <span style="display:none; font-weight:800; font-size:1.5rem; color:var(--secondary);">Trio<span style="color:var(--primary);">Pack</span></span>
-</a>
+                <img src="logo.jpg" alt="Trio Pack" style="height: 50px; width: auto; max-width: 150px; object-fit: contain;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span style="display:none; font-weight:800; font-size:1.5rem; color:var(--secondary);">Trio<span style="color:var(--primary);">Pack</span></span>
+            </a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">الرئيسية</a></li>
                 <li><a href="products.html">منتجاتنا</a></li>
@@ -59,9 +59,10 @@
             <!-- نموذج البيانات -->
             <form class="contact-form" id="orderForm">
                 <h3>معلومات التوصيل</h3>
-                <div class="form-group"><label>الاسم الكامل</label><input type="text" id="name" required></div>
+                <div class="form-group"><label>الاسم الكامل (الاسم واللقب)</label><input type="text" id="name" required></div>
+                <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="email" placeholder="example@email.com" required></div>
                 <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="phone" required></div>
-                <div class="form-group"><label>العنوان (الولاية، البلدية)</label><input type="text" id="address" required></div>
+                <div class="form-group"><label>العنوان (الولاية، البلدية / المنطقة)</label><input type="text" id="address" required></div>
                 <div class="form-group"><label>ملاحظات إضافية (اختياري)</label><textarea id="message" rows="3" placeholder="ألوان، تغليف، تفاصيل أخرى..."></textarea></div>
                 <button type="submit" class="btn btn-primary" style="width:100%;"><i class="fab fa-facebook-messenger"></i> إرسال الطلب عبر Messenger</button>
             </form>
@@ -69,6 +70,30 @@
     </main>
 
     <script>
+        const MAILCHIMP_ACTION_URL = "https://gmail.us12.list-manage.com/subscribe/post?u=f8ae4901ff7e6b8b89e3b0f12&id=c86c496632&f_id=0044e3e8f0";
+
+        function saveCustomerToMailchimp({ email, fullName, phone, address }) {
+            if (!email) return;
+
+            const callbackName = "mcSaveCallback_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+            window[callbackName] = function () {
+                try { delete window[callbackName]; } catch (err) {}
+            };
+
+            const jsonpUrl =
+                MAILCHIMP_ACTION_URL.replace("/post?", "/post-json?") +
+                "&EMAIL=" + encodeURIComponent(email) +
+                "&FNAME=" + encodeURIComponent(fullName || "") +
+                "&PHONE=" + encodeURIComponent(phone || "") +
+                "&ADDRESS[addr1]=" + encodeURIComponent(address || "") +
+                "&c=" + callbackName;
+
+            const script = document.createElement("script");
+            script.src = jsonpUrl;
+            script.async = true;
+            document.body.appendChild(script);
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             // جلب السلة من الذاكرة
             const cart = JSON.parse(localStorage.getItem('triopack_cart')) || [];
@@ -88,13 +113,22 @@
                 });
             }
 
-            // إرسال الطلب إلى ماسنجر
+            // إرسال البيانات إلى Mailchimp ثم إلى ماسنجر
             document.getElementById('orderForm').addEventListener('submit', function(e) {
                 e.preventDefault();
-                const name = document.getElementById('name').value;
-                const phone = document.getElementById('phone').value;
-                const address = document.getElementById('address').value;
-                const message = document.getElementById('message').value;
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                const address = document.getElementById('address').value.trim();
+                const message = document.getElementById('message').value.trim();
+
+                // حفظ بيانات الزبون في قاعدة بيانات Mailchimp
+                saveCustomerToMailchimp({
+                    email: email,
+                    fullName: name,
+                    phone: phone,
+                    address: address
+                });
                 
                 // تجهيز نص المنتجات
                 let productsText = cart.map(item => item.name).join(' + ');
@@ -102,8 +136,9 @@
 
                 const orderText = `مرحباً Trio Pack،\n\n` +
                     `الاسم: ${name}\n` +
+                    `البريد الإلكتروني: ${email}\n` +
                     `الهاتف: ${phone}\n` +
-                    `العنوان: ${address}\n` +
+                    `العنوان / المنطقة: ${address}\n` +
                     `المنتجات: ${productsText}\n` +
                     `ملاحظات: ${message || 'لا يوجد'}`;
 
