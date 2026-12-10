@@ -113,7 +113,9 @@
                     `المنتجات: ${productsText}\n` +
                     `ملاحظات: ${message || 'لا يوجد'}`;
 
-                window.open(`https://m.me/61595566723698?text=${encodeURIComponent(orderText)}`, '_blank');
+               // فتح واتساب مع الرسالة الجاهزة
+// ⚠ استبدل 213XXXXXXXXX برقم هاتفك (مثال: 213555123456)
+window.location.href = `https://wa.me/213794002581?text=${encodeURIComponent(orderText)}`;
                 
 // 2. إرسال إلى Mailchimp باستخدام AJAX (fetch API)
 const mailchimpUrl = 'https://gmail.us12.list-manage.com/subscribe/post?u=f8ae4901ff7e6b8b89e3b0f12&id=c86c496632&f_id=0044e3e8f0';
